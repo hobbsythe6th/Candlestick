@@ -226,7 +226,7 @@ class WickInput extends Component {
           }
           return style;
         }, 
-        control: (provided, state) => {
+        control: (_provided, _state) => {
           return {};
         },
         // Must sit above PanelWrapper's stacking contexts (panels 10, dragged panel 902).
