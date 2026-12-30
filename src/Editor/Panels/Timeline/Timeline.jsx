@@ -17,13 +17,15 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component, useRef, useEffect } from 'react';
+import { Component, useRef, useEffect } from 'react';
 
 import { useDrop } from 'react-dnd';
 import DragDropTypes from 'Editor/DragDropTypes.js';
 
 import './_timeline.scss';
 import 'bootstrap/dist/css/bootstrap.min.css';
+
+import FramesContainer from './FramesContainer/FramesContainer.jsx';
 
 import iconLock from 'resources/timeline-icons/locked.png';
 import iconUnlock from 'resources/timeline-icons/unlocked.png';
@@ -135,7 +137,9 @@ class Timeline extends Component {
     return (
       <div id="animation-timeline-container" aria-label="Timeline" ref={dropRef}>
         { isOver && <div className="drag-drop-overlay" /> }
-        <div id="animation-timeline"></div>
+        <div id="animation-timeline">
+          <FramesContainer timeline={this.props.project.activeTimeline} />
+        </div>
       </div>
     );
   }
