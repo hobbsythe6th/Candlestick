@@ -212,13 +212,6 @@ Wick.Project = class extends Wick.Base {
       Wick.ObjectCache.removeUnusedObjects(this);
     }
 
-    /**
-     * TODO: Remove all elements created by this project.
-     */
-    destroy () {
-        //this.guiElement.removeAllEventListeners();
-    }
-
     _deserialize (data) {
         super._deserialize(data);
 

@@ -51,7 +51,6 @@ WickObjectCache = class {
      */
     removeObject (object) {
         if (object.classname === 'Project') {
-            object.destroy();
             return; // TODO, remove this.
         }
         delete this._objects[object.uuid];

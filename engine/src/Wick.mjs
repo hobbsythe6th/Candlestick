@@ -69,36 +69,6 @@ import './view/paper-ext/View.pressure.js';
 import './view/paper-ext/View.gestures.js';
 import './view/paper-ext/View.scrollToZoom.js';
 
-// GUI
-import './gui/GUIElement.js';
-import './gui/Ghost.js';
-import './gui/Button.js';
-import './gui/Icons.js';
-import './gui/FramesContainer.js';
-import './gui/Layer.js';
-import './gui/LayerCreateLabel.js';
-import './gui/LayersContainer.js';
-import './gui/NumberLine.js';
-import './gui/OnionSkinRange.js';
-import './gui/Playhead.js';
-import './gui/PopupMenu.js';
-import './gui/Project.js';
-import './gui/Scrollbar.js';
-import './gui/ScrollbarGrabber.js';
-import './gui/Timeline.js';
-import './gui/Tooltip.js';
-import './gui/Tween.js';
-import './gui/ActionButtonsContainer.js';
-import './gui/Breadcrumbs.js';
-import './gui/Frame.js';
-import './gui/ActionButton.js';
-import './gui/BreadcrumbsButton.js';
-import './gui/LayerButton.js';
-import './gui/FrameEdgeGhost.js';
-import './gui/FrameGhost.js';
-import './gui/SelectionBox.js';
-import './gui/TweenGhost.js';
-
 // Base
 import './base/Base.js';
 import './base/Tickable.js';

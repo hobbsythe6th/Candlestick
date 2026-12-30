@@ -40,9 +40,6 @@ Wick.Base = class {
         this._view = null;
         this.view = this._generateView();
 
-        this._guiElement = null;
-        this.guiElement = this._generateGUIElement();
-
         this._classname = this.classname;
 
         this._children = [];
@@ -358,18 +355,6 @@ Wick.Base = class {
     }
 
     /**
-     * The object that is used for rendering this object in the timeline GUI.
-     */
-    get guiElement() {
-        return this._guiElement;
-    }
-
-    set guiElement(guiElement) {
-        if (guiElement) guiElement.model = this;
-        this._guiElement = guiElement;
-    }
-
-    /**
      * Returns a single child of this object with a given classname.
      * @param {string} classname - the classname to use
      */
@@ -597,18 +582,6 @@ Wick.Base = class {
             return new viewClass(this);
         } else {
             return null;
-        }
-    }
-
-    _generateGUIElement() {
-        if (this.classname !== "Project"){
-            var guiElementClass = Wick.GUIElement[this.classname];
-
-            if (guiElementClass && guiElementClass !== Wick.Button) {
-                return new guiElementClass(this);
-            } else {
-                return null;
-            }
         }
     }
 

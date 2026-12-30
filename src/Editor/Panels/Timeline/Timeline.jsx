@@ -45,8 +45,6 @@ import iconGapFillExtendFrames from 'resources/timeline-icons/gapFillExtendFrame
 class Timeline extends Component {
   constructor (props) {
     super(props);
-
-    this.canvasContainer = React.createRef();
   }
 
   componentDidMount () {
@@ -137,7 +135,7 @@ class Timeline extends Component {
     return (
       <div id="animation-timeline-container" aria-label="Timeline" ref={dropRef}>
         { isOver && <div className="drag-drop-overlay" /> }
-        <div id="animation-timeline" ref={this.canvasContainer} />
+        <div id="animation-timeline"></div>
       </div>
     );
   }
