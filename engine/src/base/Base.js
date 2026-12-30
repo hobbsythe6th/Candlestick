@@ -601,11 +601,14 @@ Wick.Base = class {
     }
 
     _generateGUIElement() {
-        var guiElementClass = Wick.GUIElement[this.classname];
-        if (guiElementClass && guiElementClass !== Wick.Button) {
-            return new guiElementClass(this);
-        } else {
-            return null;
+        if (this.classname !== "Project"){
+            var guiElementClass = Wick.GUIElement[this.classname];
+
+            if (guiElementClass && guiElementClass !== Wick.Button) {
+                return new guiElementClass(this);
+            } else {
+                return null;
+            }
         }
     }
 
