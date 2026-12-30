@@ -50,16 +50,16 @@ class Timeline extends Component {
   }
 
   componentDidMount () {
-    let canvasContainerElem = this.canvasContainer.current;
+    /*let canvasContainerElem = this.canvasContainer.current;
     this.props.project.guiElement.canvasContainer = canvasContainerElem;
     this.props.project.guiElement.draw();
-    canvasContainerElem.addEventListener('wickFrameSizeScroll', this._onFrameSizeScroll);
+    canvasContainerElem.addEventListener('wickFrameSizeScroll', this._onFrameSizeScroll);*/
   }
 
   componentWillUnmount () {
-    if (this.canvasContainer.current) {
+    /*if (this.canvasContainer.current) {
       this.canvasContainer.current.removeEventListener('wickFrameSizeScroll', this._onFrameSizeScroll);
-    }
+    }*/
   }
 
   _onFrameSizeScroll = (e) => {
@@ -88,13 +88,13 @@ class Timeline extends Component {
       G.GRID_DEFAULT_CELL_HEIGHT = Math.max(h, 30);
       G.HIDE_CONTENT_DOTS = v < 15;
     }
-    this.props.project.guiElement.draw();
+    //this.props.project.guiElement.draw();
   }
 
   componentDidUpdate () {
     var project = this.props.project;
 
-    if(project !== this.currentAttachedProject) {
+    /*if(project !== this.currentAttachedProject) {
       // Import icons into the timeline GUI.
       let Icons = window.Wick.GUIElement.Icons;
       Icons.loadIcon('hide_layer', iconShown);
@@ -115,20 +115,20 @@ class Timeline extends Component {
       Icons.loadIcon('gap_fill_extend_frames', iconGapFillExtendFrames);
 
       if(this.currentAttachedProject) {
-        this.currentAttachedProject.guiElement.onProjectModified = () => {};
-        this.currentAttachedProject.guiElement.onProjectSoftModified = () => {};
+      //this.currentAttachedProject.guiElement.onProjectModified = () => {};
+      //this.currentAttachedProject.guiElement.onProjectSoftModified = () => {};
       }
 
       this.currentAttachedProject = project;
-      project.guiElement.onProjectModified(this.onProjectModified);
-      project.guiElement.onProjectSoftModified(this.onProjectSoftModified);
+      //project.guiElement.onProjectModified(this.onProjectModified);
+      //project.guiElement.onProjectSoftModified(this.onProjectSoftModified);
 
-      let canvasContainerElem = this.canvasContainer.current;
-      this.props.project.guiElement.canvasContainer = canvasContainerElem;
-      project.guiElement.draw();
-    }
+      //let canvasContainerElem = this.canvasContainer.current;
+      //this.props.project.guiElement.canvasContainer = canvasContainerElem;
+      //project.guiElement.draw();
+    }*/
 
-    project.guiElement.canvasContainer = this.canvasContainer.current;
+    //project.guiElement.canvasContainer = this.canvasContainer.current;
   }
 
   render() {

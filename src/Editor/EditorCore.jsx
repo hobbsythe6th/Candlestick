@@ -189,7 +189,7 @@ class EditorCore extends Component {
         this.project.focus.timeline.playheadPosition++;
         this.project.guiElement.checkForPlayheadAutoscroll();
         this.project.view.render();
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     /**
@@ -199,7 +199,7 @@ class EditorCore extends Component {
         this.project.focus.timeline.playheadPosition--;
         this.project.guiElement.checkForPlayheadAutoscroll();
         this.project.view.render();
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     /**
@@ -2373,24 +2373,24 @@ class EditorCore extends Component {
         var frames = this.project.selection.getSelectedObjects('Frame');
         if (frames.length === 0) frames = this.project.activeTimeline.activeFrames;
         this.project.extendFrames(frames);
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     shrinkFrame = () => {
         var frames = this.project.selection.getSelectedObjects('Frame');
         if (frames.length === 0) frames = this.project.activeTimeline.activeFrames;
         this.project.shrinkFrames(frames);
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     moveFrameRight = () => {
         this.project.moveSelectedFramesRight();
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     moveFrameLeft = () => {
         this.project.moveSelectedFramesLeft();
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     createTween = () => {
@@ -2411,25 +2411,25 @@ class EditorCore extends Component {
     extendSelectedFramesAndPushOtherFrames = () => {
         var frames = this.project.selection.getSelectedObjects('Frame');
         this.project.extendFramesAndPushOtherFrames(frames);
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     shrinkSelectedFramesAndPullOtherFrames = () => {
         var frames = this.project.selection.getSelectedObjects('Frame');
         this.project.shrinkFramesAndPullOtherFrames(frames);
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     extendActiveFramesAndPushOtherFrames = () => {
         var frames = this.project.activeTimeline.activeFrames;
         this.project.extendFramesAndPushOtherFrames(frames);
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     shrinkActiveFramesAndPullOtherFrames = () => {
         var frames = this.project.activeTimeline.activeFrames;
         this.project.shrinkFramesAndPullOtherFrames(frames);
-        this.project.guiElement.draw();
+        //this.project.guiElement.draw();
     }
 
     exportSelectedClip = () => {

@@ -436,7 +436,7 @@ class Editor extends EditorCore {
                 },
                 onAfterTick: () => {
                     //this.project.view.render();
-                    this.project.guiElement.draw();
+                    //this.project.guiElement.draw();
                 },
                 onBeforeTick: () => {
 
@@ -614,7 +614,7 @@ class Editor extends EditorCore {
 
     onResize = (e) => {
         this.project?.view?.resize();
-        this.project?.guiElement?.draw();
+        //this.project?.guiElement?.draw();
     }
 
     onStopResize = ({ domElement, component }) => {
@@ -890,7 +890,7 @@ class Editor extends EditorCore {
 
         // Render engine
         this.project?.view.render();
-        this.project?.guiElement.draw();
+        //this.project?.guiElement.draw();
 
         // Force react to render
         // TODO: Determine a non-hack way to do this.

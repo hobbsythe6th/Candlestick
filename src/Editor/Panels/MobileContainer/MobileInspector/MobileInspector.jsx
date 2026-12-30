@@ -219,7 +219,7 @@ class MobileInspector extends Component {
     }
     this.props.project.selection[attribute] = newValue;
     this.props.project.view.render();
-    this.props.project.guiElement.draw();
+    //this.props.project.guiElement.draw();
   }
 
   // Inspector Row Types

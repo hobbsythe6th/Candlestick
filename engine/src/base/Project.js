@@ -216,7 +216,7 @@ Wick.Project = class extends Wick.Base {
      * TODO: Remove all elements created by this project.
      */
     destroy () {
-        this.guiElement.removeAllEventListeners();
+        //this.guiElement.removeAllEventListeners();
     }
 
     _deserialize (data) {
