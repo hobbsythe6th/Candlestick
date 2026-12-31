@@ -26,6 +26,7 @@ import './_timeline.scss';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 import FramesContainer from './FramesContainer/FramesContainer.jsx';
+import { Breadcrumbs } from './Breadcrumbs/Breadcrumbs.jsx';
 
 import iconLock from 'resources/timeline-icons/locked.png';
 import iconUnlock from 'resources/timeline-icons/unlocked.png';
@@ -107,6 +108,8 @@ class Timeline extends Component {
           settableStyleVars.setProperty("--GRID_DEFAULT_CELL_HEIGHT", styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT"));
       }
     }
+
+    styleVars = getComputedStyle(document.documentElement);
 
     // Shrink the Layer Container if the screen is small.
     settableStyleVars.setProperty("LAYERS_CONTAINER_WIDTH", styleVars.getPropertyValue("IS_MOBILE") === "true" ? styleVars.getPropertyValue("LAYERS_CONTAINER_SMALL") : styleVars.getPropertyValue("LAYERS_CONTAINER_LARGE"));
@@ -198,6 +201,7 @@ class Timeline extends Component {
       <div id="animation-timeline-container" aria-label="Timeline" ref={dropRef}>
         { isOver && <div className="drag-drop-overlay" /> }
         <div id="animation-timeline">
+          <Breadcrumbs project={this.props.project} onProjectModified={this.onProjectModified} />
           <FramesContainer timeline={this.props.project.activeTimeline} />
         </div>
       </div>

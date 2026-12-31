@@ -170,11 +170,29 @@
 }
 
 #frames_container {
+  width: floor(100%);
   height: 100vh - (var(--BREADCRUMBS_HEIGHT) + var(NUMBER_LINE_HEIGHT))
 }
 
 #frame {
-  background-color: white;
   background-color: #ffffff;
   border-radius: var(--FRAME_BORDER_RADIUS);
+}
+
+#breadcrumbs_bar {
+  background-color: var(--BREADCRUMBS_BG_COLOR);
+  width: floor(100%);
+  height: var(--BREADCRUMBS_HEIGHT);
+  display: flex;
+  gap: calc(var(--BREADCRUMBS_PADDING) * 2);
+}
+
+.wick-button.breadcrumbs-button {
+  background-color: var(--BREADCRUMBS_INACTIVE_BUTTON_FILL_COLOR);
+  width: max-content;
+  height: var(--BREADCRUMBS_HEIGHT);
+}
+
+.wick-button-breadcrumbs-button:hover {
+  background-color: var(--BREADCRUMBS_HOVER_BUTTON_FILL_COLOR);
 }
