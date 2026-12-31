@@ -1,4 +1,4 @@
-import Frame from "./Frame";
+import Frame from "./Frame.jsx";
 
 export default function FramesContainer(props) {
     return(<div id="frames_container">

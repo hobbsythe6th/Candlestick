@@ -45,15 +45,75 @@ import iconGapFillBlankFrames from 'resources/timeline-icons/gapFillBlankFrames.
 import iconGapFillExtendFrames from 'resources/timeline-icons/gapFillExtendFrames.png';
 
 class Timeline extends Component {
-  constructor (props) {
+  constructor(props) {
     super(props);
+
+    let styleVars = getComputedStyle(document.documentElement);
+    const settableStyleVars = document.documentElement.style;
+
+    /* Automatically choose larger frames if we're on a tablet */
+    const userAgent = navigator.userAgent.toLowerCase();
+    const isTablet = /(ipad|tablet|(android(?!.*mobile))|(windows(?!.*phone)(.*touch))|kindle|playbook|silk|(puffin(?!.*(IP|AP|WP))))/.test(userAgent);
+    if (isTablet) {
+      settableStyleVars.setProperty("--GRID_DEFAULT_CELL_WIDTH", styleVars.getPropertyValue("--GRID_LARGE_CELL_WIDTH"));
+      settableStyleVars.setProperty("--GRID_DEFAULT_CELL_HEIGHT", styleVars.getPropertyValue("--GRID_LARGE_CELL_HEIGHT"));
+    } else {
+      settableStyleVars.setProperty("--GRID_DEFAULT_CELL_WIDTH", styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH"));
+      settableStyleVars.setProperty("--GRID_DEFAULT_CELL_HEIGHT", styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT"));
+    }
+
+    // recompute
+    styleVars = getComputedStyle(document.documentElement);
+
+    // Restore saved frame size preference (overrides tablet/desktop default)
+    const _savedFrameSizeValue = localStorage.getItem('wickEditorFrameSizeValue');
+    if (_savedFrameSizeValue !== null) {
+      const _v = parseInt(_savedFrameSizeValue);
+      const _XSW = 8, _XSH = 16;
+      let _w, _h;
+      if (_v <= 50) {
+        const _t = _v / 50;
+        _w = Math.round(_XSW + _t * (parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH")) - _XSW));
+        const _ht = Math.max(_v, 25) / 50;
+        _h = Math.round(_XSH + _ht * (parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT")) - _XSH));
+      } else if (_v <= 100) {
+        const _t = (_v - 50) / 50;
+        _w = Math.round(parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH")) - parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH"))));
+        _h = Math.round(parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT")) - parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT"))));
+      } else {
+        const _t = (_v - 100) / 50;
+        _w = Math.round(parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_LARGE_CELL_WIDTH")) - parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH"))));
+        _h = Math.round(parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_LARGE_CELL_HEIGHT")) - parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT"))));
+      }
+      settableStyleVars.setProperty("--GRID_DEFAULT_CELL_WIDTH", _w);
+      settableStyleVars.setProperty("--GRID_DEFAULT_CELL_HEIGHT", Math.max(_h, 30));
+      settableStyleVars.setProperty("--HIDE_CONTENT_DOTS", _v < 15);
+
+    } else {
+
+      const _savedFrameSize = localStorage.getItem('wickEditorFrameSizeMode');
+      if (_savedFrameSize) switch (_savedFrameSize) {
+        case 'small':
+          settableStyleVars.setProperty("--GRID_DEFAULT_CELL_WIDTH", styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH"));
+          settableStyleVars.setProperty("--GRID_DEFAULT_CELL_HEIGHT", styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT"));
+          break;
+        case 'large':
+          settableStyleVars.setProperty("--GRID_DEFAULT_CELL_WIDTH", styleVars.getPropertyValue("--GRID_LARGE_CELL_WIDTH"));
+          settableStyleVars.setProperty("--GRID_DEFAULT_CELL_HEIGHT", styleVars.getPropertyValue("--GRID_LARGE_CELL_HEIGHT"));
+          break;
+        case 'normal':
+        default:
+          settableStyleVars.setProperty("--GRID_DEFAULT_CELL_WIDTH", styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH"));
+          settableStyleVars.setProperty("--GRID_DEFAULT_CELL_HEIGHT", styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT"));
+      }
+    }
+
+    // Shrink the Layer Container if the screen is small.
+    settableStyleVars.setProperty("LAYERS_CONTAINER_WIDTH", styleVars.getPropertyValue("IS_MOBILE") === "true" ? styleVars.getPropertyValue("LAYERS_CONTAINER_SMALL") : styleVars.getPropertyValue("LAYERS_CONTAINER_LARGE"));
   }
 
   componentDidMount () {
-    /*let canvasContainerElem = this.canvasContainer.current;
-    this.props.project.guiElement.canvasContainer = canvasContainerElem;
-    this.props.project.guiElement.draw();
-    canvasContainerElem.addEventListener('wickFrameSizeScroll', this._onFrameSizeScroll);*/
+    //canvasContainerElem.addEventListener('wickFrameSizeScroll', this._onFrameSizeScroll);
   }
 
   componentWillUnmount () {
