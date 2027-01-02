@@ -20,7 +20,7 @@ export function BreadcrumbsButton(props) {
         }}
         style={{
             backgroundColor: fill,
-            border: border,
+            borderBottom: border,
             borderWidth: borderWidth,
             font: "14px Nunito Sans",
         }} >

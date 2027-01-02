@@ -169,13 +169,21 @@ import iconHamburger from 'resources/interface/hamburger.svg';
 import iconExport from 'resources/interface/export.svg';
 
 // Timeline
-import iconLock from 'resources/tool-icons/lock.svg';
-import iconUnlock from 'resources/tool-icons/unlock.svg';
-import iconHidden from 'resources/tool-icons/hidden.svg';
-import iconShown from 'resources/tool-icons/shown.svg';
-import iconCopyForward from 'resources/tool-icons/copyForward.svg';
-import iconSplit from 'resources/tool-icons/split.svg';
-import iconLayerTween from 'resources/tool-icons/layerTween.svg';
+import iconLock from 'resources/timeline-icons/locked.png';
+import iconUnlock from 'resources/timeline-icons/unlocked.png';
+import iconHidden from 'resources/timeline-icons/hidden.png';
+import iconShown from 'resources/timeline-icons/shown.png';
+import iconCopyForward from 'resources/timeline-icons/copyForward.png';
+import iconSplit from 'resources/timeline-icons/cut_frame.png';
+import iconLayerTween from 'resources/timeline-icons/layerTween.png';
+import iconSmallFrames from 'resources/timeline-icons/framesSmall.png';
+import iconNormalFrames from 'resources/timeline-icons/framesNormal.png';
+import iconLargeFrames from 'resources/timeline-icons/framesLarge.png';
+import iconFrameSizeMenu from 'resources/timeline-icons/frameSizeMenu.png';
+import iconGapFillMenuBlankFrames from 'resources/timeline-icons/gapFillMenuBlankFrames.png';
+import iconGapFillMenuExtendFrames from 'resources/timeline-icons/gapFillMenuExtendFrames.png';
+import iconGapFillBlankFrames from 'resources/timeline-icons/gapFillBlankFrames.png';
+import iconGapFillExtendFrames from 'resources/timeline-icons/gapFillExtendFrames.png';
 
 // Marks
 // mascot-mark-white.svg

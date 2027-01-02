@@ -27,6 +27,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 import FramesContainer from './FramesContainer/FramesContainer.jsx';
 import { Breadcrumbs } from './Breadcrumbs/Breadcrumbs.jsx';
+import { LayersContainer } from './LayersContainer/LayersContainer.jsx';
 
 import iconLock from 'resources/timeline-icons/locked.png';
 import iconUnlock from 'resources/timeline-icons/unlocked.png';
@@ -74,17 +75,17 @@ class Timeline extends Component {
       let _w, _h;
       if (_v <= 50) {
         const _t = _v / 50;
-        _w = Math.round(_XSW + _t * (parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH")) - _XSW));
+        _w = `${Math.round(_XSW + _t * (parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH")) - _XSW))}`;
         const _ht = Math.max(_v, 25) / 50;
-        _h = Math.round(_XSH + _ht * (parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT")) - _XSH));
+        _h = `${Math.round(_XSH + _ht * (parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT")) - _XSH))}`;
       } else if (_v <= 100) {
         const _t = (_v - 50) / 50;
-        _w = Math.round(parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH")) - parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH"))));
-        _h = Math.round(parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT")) - parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT"))));
+        _w = `${Math.round(parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH")) - parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_WIDTH"))))}px`;
+        _h = `${Math.round(parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT")) - parseInt(styleVars.getPropertyValue("--GRID_SMALL_CELL_HEIGHT"))))}px`;
       } else {
         const _t = (_v - 100) / 50;
-        _w = Math.round(parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_LARGE_CELL_WIDTH")) - parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH"))));
-        _h = Math.round(parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_LARGE_CELL_HEIGHT")) - parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT"))));
+        _w = `${Math.round(parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_LARGE_CELL_WIDTH")) - parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_WIDTH"))))}px`;
+        _h = `${Math.round(parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT")) + _t * (parseInt(styleVars.getPropertyValue("--GRID_LARGE_CELL_HEIGHT")) - parseInt(styleVars.getPropertyValue("--GRID_NORMAL_CELL_HEIGHT"))))}px`;
       }
       settableStyleVars.setProperty("--GRID_DEFAULT_CELL_WIDTH", _w);
       settableStyleVars.setProperty("--GRID_DEFAULT_CELL_HEIGHT", Math.max(_h, 30));
@@ -112,7 +113,7 @@ class Timeline extends Component {
     styleVars = getComputedStyle(document.documentElement);
 
     // Shrink the Layer Container if the screen is small.
-    settableStyleVars.setProperty("LAYERS_CONTAINER_WIDTH", styleVars.getPropertyValue("IS_MOBILE") === "true" ? styleVars.getPropertyValue("LAYERS_CONTAINER_SMALL") : styleVars.getPropertyValue("LAYERS_CONTAINER_LARGE"));
+    settableStyleVars.setProperty("--LAYERS_CONTAINER_WIDTH", `${styleVars.getPropertyValue("--IS_MOBILE") === "true" ? styleVars.getPropertyValue("--LAYERS_CONTAINER_SMALL") : styleVars.getPropertyValue("--LAYERS_CONTAINER_LARGE")}px`);
   }
 
   componentDidMount () {
@@ -202,7 +203,10 @@ class Timeline extends Component {
         { isOver && <div className="drag-drop-overlay" /> }
         <div id="animation-timeline">
           <Breadcrumbs project={this.props.project} onProjectModified={this.onProjectModified} />
-          <FramesContainer timeline={this.props.project.activeTimeline} />
+          <div id="under_breadcrumbs">
+            <LayersContainer timeline={this.props.project.activeTimeline} />
+            <FramesContainer timeline={this.props.project.activeTimeline} />
+          </div>
         </div>
       </div>
     );
