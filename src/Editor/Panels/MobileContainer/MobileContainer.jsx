@@ -17,11 +17,11 @@
  * along with Wick Editor.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import React, { Component, Fragment } from 'react';
+import { Component, Fragment } from 'react';
 import './_mobilecontainer.scss';
 
 import MobileTabbedInterface from '../../Util/MobileTabbedInterface/MobileTabbedInterface';
-import Timeline from '../Timeline/Timeline';
+import Timeline from '../Timeline/Timeline.jsx';
 import MobileInspector from './MobileInspector/MobileInspector'
 import MobileAssetLibrary from './MobileAssetLibrary/MobileAssetLibrary';
 //import AssetLibrary from '../AssetLibrary/AssetLibrary';

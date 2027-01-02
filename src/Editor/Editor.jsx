@@ -46,7 +46,7 @@ import DockedPanel from './Panels/DockedPanel/DockedPanel';
 import Canvas from './Panels/Canvas/Canvas';
 import Inspector from './Panels/Inspector/Inspector';
 import MenuBar from './Panels/MenuBar/MenuBar';
-import Timeline from './Panels/Timeline/Timeline';
+import Timeline from './Panels/Timeline/Timeline.jsx';
 import MobileContainer from './Panels/MobileContainer/MobileContainer'
 import DeleteCopyPaste from './Panels/DeleteCopyPaste/DeleteCopyPaste';
 import CanvasTransforms from './Panels/CanvasTransforms/CanvasTransforms';
